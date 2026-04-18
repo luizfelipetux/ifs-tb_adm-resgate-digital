@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resgate Digital - MVP Premium</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="logo-container">
+            <img src="logo2.png" alt="Resgate Digital" class="logo-img" onerror="this.src='https://via.placeholder.com/140x40/0d2c4f/ffffff?text=Resgate+Digital'">
+        </div>
+    </header>
+
+    <section id="view-home" class="view-section active">
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterItems('todos', this)">Todos</button>
+            <button class="filter-btn" onclick="filterItems('perdido', this)">Perdidos</button>
+            <button class="filter-btn" onclick="filterItems('achado', this)">Achados</button>
+        </div>
+        <div class="feed" id="itemFeed"></div>
+    </section>
+
+    <section id="view-kiosks" class="view-section">
+        <div style="padding: 15px 15px 0 15px;">
+            <h3 style="color: var(--primary-dark); font-size: 18px;">Quiosques Resgate Digital</h3>
+            <p style="font-size: 12px; color: #666;">Guarde seus pertences com segurança antes do evento.</p>
+        </div>
+        <div class="feed" id="kioskFeed"></div>
+    </section>
+
+    <button class="fab" id="fabAdd" onclick="openCreateModal()"><i class="fas fa-plus"></i></button>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchView('home', this)">
+            <i class="fas fa-home"></i><br>Início
+        </div>
+        <div class="nav-item" onclick="switchView('kiosks', this)">
+            <i class="fas fa-box-open"></i><br>Quiosques
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-bell"></i><br>Alertas
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-user"></i><br>Perfil
+        </div>
+    </nav>
+</div>
+
+<div class="modal" id="modalForm">
+    <div class="modal-content">
+        <i class="fas fa-times close-modal" onclick="closeModal('modalForm')"></i>
+        <h3 style="color: var(--primary-dark);">Novo Registro</h3>
+        <div class="type-selector">
+            <div class="type-opt" data-type="perdido" onclick="selectType('perdido')">
+                <i class="fas fa-search-minus"></i> Perdi
+            </div>
+            <div class="type-opt" data-type="achado" onclick="selectType('achado')">
+                <i class="fas fa-hand-holding-heart"></i> Achei
+            </div>
+        </div>
+        <form id="addItemForm">
+            <input type="hidden" id="selectedType" value="">
+            <div class="form-group">
+                <label>O que é?</label>
+                <input type="text" id="title" placeholder="Ex: Chaveiro, Mochila..." required>
+            </div>
+            <div class="form-group">
+                <label>Status Atual</label>
+                <select id="status">
+                    <option value="andamento">Em andamento</option>
+                    <option value="devolvido">Devolvido / Resolvido</option>
+                </select>
+            </div>
+            <label style="font-weight: bold; font-size: 13px; color: var(--primary-dark)">Onde aconteceu?</label>
+            <div id="map-picker"></div>
+            <input type="hidden" id="lat"><input type="hidden" id="lng">
+            <div class="form-group">
+                <label>Referência</label>
+                <input type="text" id="locationName" placeholder="Ex: Perto do bloco B" required>
+            </div>
+            <button type="submit" class="btn-submit">Publicar</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="modalViewMap">
+    <div class="modal-content">
+        <i class="fas fa-times close-modal" onclick="closeModal('modalViewMap')"></i>
+        <h3 id="viewMapTitle">Localização</h3>
+        <div id="map-viewer"></div>
+        <p id="viewMapDesc" style="font-size: 13px; color: #666; text-align: center;"></p>
+        <button class="btn-submit" onclick="closeModal('modalViewMap')">Entendido</button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
